@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cardit — Combine Leftover Gift Cards Into One</title>
+    <meta
+      name="description"
+      content="Pool $0.01, $0.10, and remaining balances from Visa, Mastercard, Amazon, Target, and store gift cards into one usable digital card with zero fees."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/index.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-lockup" id="brand-home-link" aria-label="Cardit Home">
+          <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="56" height="56" rx="14" fill="#0E2439" />
+            <rect
+              x="13"
+              y="16"
+              width="28"
+              height="19"
+              rx="3.5"
+              fill="#FFFFFF"
+              fill-opacity="0.18"
+              stroke="#9DB5CC"
+              stroke-width="1.8"
+            />
+            <rect x="23" y="29" width="28" height="19" rx="3.5" fill="#FFFFFF" />
+            <rect x="28" y="34.5" width="7.5" height="5" rx="1" fill="#C99A3B" />
+            <path d="M39.5 39.5h6.5" stroke="#0E2439" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+          <span>Cardit</span>
+        </a>
+
+        <nav class="primary-nav" role="tablist" aria-label="Primary Navigation">
+          <button
+            type="button"
+            class="nav-link"
+            id="tab-consolidate"
+            role="tab"
+            aria-selected="true"
+            aria-controls="view-consolidate"
+          >
+            <span>Combine Cards</span>
+            <span class="nav-count" id="nav-staged-count">0</span>
+          </button>
+          <button
+            type="button"
+            class="nav-link"
+            id="tab-wallet"
+            role="tab"
+            aria-selected="false"
+            aria-controls="view-wallet"
+          >
+            <span>My Wallet</span>
+            <span class="nav-count" id="nav-wallet-count">0</span>
+          </button>
+          <a href="#how-it-works" class="nav-link nav-anchor-link" id="nav-how-link">How It Works</a>
+          <a href="#security-faq" class="nav-link nav-anchor-link" id="nav-security-link">
+            Security &amp; FAQ
+          </a>
+        </nav>
+
+        <div class="header-right">
+          <button type="button" class="mode-btn" id="open-sandbox-info-btn">
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="4" y="11" width="16" height="10" rx="2" />
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </svg>
+            <span>Test Mode</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ===================== CONSOLIDATE VIEW ===================== -->
+      <div id="view-consolidate" role="tabpanel" aria-labelledby="tab-consolidate">
+        <section class="hero-band">
+          <div class="container hero-grid">
+            <div>
+              <h1 class="hero-title">Combine every leftover gift card into one.</h1>
+              <p class="hero-subtitle">
+                Pool $0.01, $0.10, and half-used balances from prepaid Visa, Mastercard, and store
+                gift cards into a single digital card you can actually spend.
+              </p>
+            </div>
+
+            <ul class="trust-specs" aria-label="Key guarantees">
+              <li class="trust-spec-item">
+                <span class="trust-spec-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </span>
+                <span><strong>Zero fees</strong> — keep 100% of every dollar and penny you combine.</span>
+              </li>
+              <li class="trust-spec-item">
+                <span class="trust-spec-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </span>
+                <span><strong>No minimum per card</strong> — accepts leftover cards down to $0.01.</span>
+              </li>
+              <li class="trust-spec-item">
+                <span class="trust-spec-icon is-muted" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="11" width="16" height="10" rx="2" />
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                  </svg>
+                </span>
+                <span><strong>Private preview environment</strong> — simulated settlement; stays in your browser.</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- MAIN WORKBENCH BAND -->
+        <section class="studio-band" aria-label="Gift card consolidation tool">
+          <div class="container workbench">
+            <!-- LEFT PANEL: ADD CARDS -->
+            <section class="panel" aria-labelledby="add-cards-heading">
+              <div class="panel-header">
+                <div class="panel-header-text">
+                  <h2 class="panel-title" id="add-cards-heading">Add a gift card</h2>
+                  <p class="panel-subtitle">Verified before anything is combined.</p>
+                </div>
+                <div class="underline-tabs" role="tablist" aria-label="Card entry mode">
+                  <button
+                    type="button"
+                    class="underline-tab"
+                    id="mode-single-btn"
+                    role="tab"
+                    aria-selected="true"
+                  >
+                    Single card
+                  </button>
+                  <button
+                    type="button"
+                    class="underline-tab"
+                    id="mode-bulk-btn"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    Add multiple
+                  </button>
+                </div>
+              </div>
+
+              <div class="panel-body">
+                <!-- SINGLE CARD ENTRY -->
+                <div id="single-entry-pane">
+                  <div class="card-preview-stage" aria-hidden="true">
+                    <div class="gift-card-visual" id="live-card-visual">
+                      <div class="gc-top-row">
+                        <div class="gc-brand-block">
+                          <div class="gc-brand-title-line">
+                            <span class="gc-brand-name" id="preview-brand-name">Visa Gift Card</span>
+                            <span class="gc-contactless" id="preview-contactless"></span>
+                          </div>
+                          <span class="gc-brand-kind" id="preview-brand-kind">Prepaid Gift Card</span>
+                        </div>
+                        <div class="gc-balance-badge">
+                          <span class="gc-balance-label">Balance</span>
+                          <span class="gc-balance-value" id="preview-balance">$0.00</span>
+                        </div>
+                      </div>
+
+                      <div class="gc-mid-row">
+                        <span class="emv-chip-wrap" id="preview-chip"></span>
+                        <div class="gc-number-display" id="preview-number">
+                          &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull;
+                          &bull;&bull;&bull;&bull;
+                        </div>
+                      </div>
+
+                      <div class="gc-bottom-row">
+                        <div class="gc-meta-group">
+                          <div id="preview-expiry-block">
+                            <span class="gc-meta-label">Valid Thru</span>
+                            <span class="gc-meta-value" id="preview-expiry">MM/YY</span>
+                          </div>
+                          <div id="preview-sec-block">
+                            <span class="gc-meta-label" id="preview-sec-label">CVV</span>
+                            <span class="gc-meta-value" id="preview-sec">&bull;&bull;&bull;</span>
+                          </div>
+                        </div>
+                        <div class="gc-right-mark" id="preview-network-mark"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <form id="single-card-form" novalidate>
+                    <div class="form-grid">
+                      <div class="field-group field-full" id="fg-brand">
+                        <label class="field-label" for="card-brand">Card network or retailer</label>
+                        <div
+                          class="brand-pills"
+                          id="brand-quick-pills"
+                          role="group"
+                          aria-label="Popular brands"
+                        ></div>
+                        <select class="select-control" id="card-brand" name="brand"></select>
+                        <div class="field-error" id="err-brand" role="alert"></div>
+                      </div>
+
+                      <div class="field-group field-full" id="fg-number">
+                        <div class="field-label-row">
+                          <label class="field-label" for="card-number">Card number or claim code</label>
+                          <button
+                            type="button"
+                            class="text-action-link"
+                            id="fill-test-card-btn"
+                          >
+                            Use sample card
+                          </button>
+                        </div>
+                        <div class="input-wrap-status">
+                          <input
+                            type="text"
+                            id="card-number"
+                            name="number"
+                            class="input-control mono"
+                            autocomplete="off"
+                            spellcheck="false"
+                            inputmode="text"
+                            placeholder="4532 0151 1283 0366"
+                            required
+                          />
+                          <span class="input-status-badge" id="number-status-badge" aria-live="polite"></span>
+                        </div>
+                        <div class="field-error" id="err-number" role="alert"></div>
+                      </div>
+
+                      <div class="field-group field-full" id="fg-balance">
+                        <div class="field-label-row">
+                          <label class="field-label" for="card-balance">Remaining balance (USD)</label>
+                          <span class="field-hint">$0.01 minimum</span>
+                        </div>
+                        <div class="input-currency-wrap">
+                          <span class="currency-prefix" aria-hidden="true">$</span>
+                          <input
+                            type="text"
+                            id="card-balance"
+                            name="balance"
+                            class="input-control mono"
+                            autocomplete="off"
+                            inputmode="decimal"
+                            placeholder="0.10"
+                            required
+                          />
+                        </div>
+                        <div class="quick-amounts" aria-label="Common leftover amounts">
+                          <button type="button" class="amount-chip" data-quick-amount="0.01">$0.01</button>
+                          <button type="button" class="amount-chip" data-quick-amount="0.05">$0.05</button>
+                          <button type="button" class="amount-chip" data-quick-amount="0.10">$0.10</button>
+                          <button type="button" class="amount-chip" data-quick-amount="0.25">$0.25</button>
+                          <button type="button" class="amount-chip" data-quick-amount="1.00">$1.00</button>
+                          <button type="button" class="amount-chip" data-quick-amount="5.00">$5.00</button>
+                        </div>
+                        <div class="field-error" id="err-balance" role="alert"></div>
+                      </div>
+
+                      <div class="field-group" id="fg-expiry">
+                        <label class="field-label" for="card-expiry" id="label-expiry">Expiration (MM/YY)</label>
+                        <input
+                          type="text"
+                          id="card-expiry"
+                          name="expiry"
+                          class="input-control mono"
+                          autocomplete="off"
+                          inputmode="numeric"
+                          maxlength="5"
+                          placeholder="08/29"
+                        />
+                        <div class="field-error" id="err-expiry" role="alert"></div>
+                      </div>
+
+                      <div class="field-group" id="fg-security">
+                        <label class="field-label" for="card-security" id="label-security">CVV</label>
+                        <input
+                          type="text"
+                          id="card-security"
+                          name="securityCode"
+                          class="input-control mono"
+                          autocomplete="off"
+                          inputmode="numeric"
+                          maxlength="8"
+                          placeholder="412"
+                        />
+                        <div class="field-error" id="err-security" role="alert"></div>
+                      </div>
+
+                      <div class="field-group field-full" id="fg-nickname">
+                        <div class="field-label-row">
+                          <label class="field-label" for="card-nickname">Reference note</label>
+                          <span class="field-hint">Optional — printed on your receipt</span>
+                        </div>
+                        <input
+                          type="text"
+                          id="card-nickname"
+                          name="nickname"
+                          class="input-control"
+                          maxlength="40"
+                          placeholder="e.g., Holiday Visa or Desk Drawer Card"
+                        />
+                      </div>
+                    </div>
+
+                    <div class="btn-row">
+                      <button type="submit" class="btn btn-primary btn-block" id="add-card-submit-btn">
+                        Add card to transfer
+                      </button>
+                    </div>
+                    <p class="form-security-note">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="4" y="11" width="16" height="10" rx="2" />
+                        <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                      </svg>
+                      <span>Test mode: card details stay in your browser. Do not enter real active cards.</span>
+                    </p>
+                  </form>
+                </div>
+
+                <!-- BULK / MULTIPLE ENTRY -->
+                <div id="bulk-entry-pane" class="bulk-section hidden">
+                  <div class="sub-block">
+                    <h3 class="sub-block-title">Quick test batches</h3>
+                    <p class="sub-block-desc">
+                      Try combining multiple tiny balances in one click to inspect how Cardit totals
+                      and receipts work.
+                    </p>
+                    <div class="preset-inline-row">
+                      <button type="button" class="preset-card-btn" id="bulk-preset-pennies">
+                        <span class="preset-card-label">10 &times; $0.01</span>
+                        <span class="preset-card-amt">&rarr; $0.10 total</span>
+                      </button>
+                      <button type="button" class="preset-card-btn" id="bulk-preset-dimes">
+                        <span class="preset-card-label">10 &times; $0.10</span>
+                        <span class="preset-card-amt">&rarr; $1.00 total</span>
+                      </button>
+                      <button type="button" class="preset-card-btn" id="bulk-preset-drawer">
+                        <span class="preset-card-label">7 mixed cards</span>
+                        <span class="preset-card-amt">&rarr; $5.00 total</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="sub-block">
+                    <h3 class="sub-block-title">Custom sample batch</h3>
+                    <p class="sub-block-desc">
+                      Stage any number of valid test cards (up to 50 at once) at an exact dollar amount.
+                    </p>
+                    <form id="batch-generator-form" novalidate>
+                      <div class="form-grid">
+                        <div class="field-group" id="fg-batch-count">
+                          <label class="field-label" for="batch-count">Card count</label>
+                          <input
+                            type="number"
+                            id="batch-count"
+                            class="input-control mono"
+                            min="1"
+                            max="50"
+                            value="10"
+                          />
+                          <div class="field-error" id="err-batch-count" role="alert"></div>
+                        </div>
+
+                        <div class="field-group" id="fg-batch-amount">
+                          <label class="field-label" for="batch-amount">Balance each</label>
+                          <div class="input-currency-wrap">
+                            <span class="currency-prefix" aria-hidden="true">$</span>
+                            <input
+                              type="text"
+                              id="batch-amount"
+                              class="input-control mono"
+                              value="0.10"
+                              inputmode="decimal"
+                            />
+                          </div>
+                          <div class="quick-amounts">
+                            <button type="button" class="amount-chip" data-batch-amount="0.01">$0.01</button>
+                            <button type="button" class="amount-chip" data-batch-amount="0.10">$0.10</button>
+                            <button type="button" class="amount-chip" data-batch-amount="0.50">$0.50</button>
+                          </div>
+                          <div class="field-error" id="err-batch-amount" role="alert"></div>
+                        </div>
+
+                        <div class="field-group field-full">
+                          <label class="field-label" for="batch-brand">Card network / brand</label>
+                          <select id="batch-brand" class="select-control">
+                            <option value="mixed">Mixed Gift Card Brands</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div class="batch-preview-line">
+                        <span id="batch-preview-formula">10 cards &times; $0.10</span>
+                        <strong class="mono" id="batch-preview-total">= $1.00</strong>
+                      </div>
+
+                      <div class="btn-row">
+                        <button type="submit" class="btn btn-primary btn-block" id="add-batch-btn">
+                          Add 10 cards ($1.00)
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+
+                  <div class="sub-block">
+                    <div class="field-label-row" style="margin-bottom: 4px;">
+                      <h3 class="sub-block-title" style="margin: 0;">Paste multiple cards (CSV / lines)</h3>
+                      <button type="button" class="text-action-link" id="load-bulk-example-btn">
+                        Insert sample list
+                      </button>
+                    </div>
+                    <p class="sub-block-desc">
+                      One per line: <code class="mono">Brand, Number, Balance, Expiry, CVV/PIN</code>.
+                      Store cards without expiration accept PIN directly in column 4.
+                    </p>
+                    <label class="sr-only" for="bulk-paste-input">Paste gift card lines</label>
+                    <textarea
+                      id="bulk-paste-input"
+                      class="textarea-control"
+                      placeholder="Visa, 4532 0151 1283 0366, 0.10, 08/29, 412&#10;Amazon, AQ2X-7K9M2P-4T8N, 0.01"
+                    ></textarea>
+                    <div id="bulk-paste-errors" class="bulk-errors-box hidden" role="alert"></div>
+                    <div class="btn-row">
+                      <button type="button" class="btn btn-secondary btn-block" id="parse-bulk-btn">
+                        Validate &amp; add pasted lines
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- RIGHT PANEL: TRANSFER SUMMARY -->
+            <section class="panel" aria-labelledby="tray-heading">
+              <div class="panel-header is-flat">
+                <div class="panel-header-text">
+                  <h2 class="panel-title" id="tray-heading">Transfer summary</h2>
+                  <p class="panel-subtitle">Click any amount to adjust before combining.</p>
+                </div>
+
+                <div class="header-controls">
+                  <div class="sample-popover-wrap">
+                    <button
+                      type="button"
+                      class="btn btn-ghost"
+                      id="sample-menu-btn"
+                      aria-expanded="false"
+                      aria-haspopup="menu"
+                    >
+                      <span>Try sample</span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </button>
+                    <div class="sample-menu hidden" id="sample-menu" role="menu">
+                      <div class="sample-menu-heading">Load sample cards</div>
+                      <button type="button" class="sample-menu-item" id="preset-ten-pennies" role="menuitem">
+                        <span>
+                          <strong>10 cards &times; $0.01</strong>
+                          <span class="sample-menu-sub">Ten leftover penny cards</span>
+                        </span>
+                        <span class="sample-menu-amt">$0.10</span>
+                      </button>
+                      <button type="button" class="sample-menu-item" id="preset-ten-dimes" role="menuitem">
+                        <span>
+                          <strong>10 cards &times; $0.10</strong>
+                          <span class="sample-menu-sub">Ten ten-cent leftover cards</span>
+                        </span>
+                        <span class="sample-menu-amt">$1.00</span>
+                      </button>
+                      <button type="button" class="sample-menu-item" id="preset-mixed-drawer" role="menuitem">
+                        <span>
+                          <strong>Mixed leftover drawer</strong>
+                          <span class="sample-menu-sub">7 assorted retail &amp; prepaid cards</span>
+                        </span>
+                        <span class="sample-menu-amt">$5.00</span>
+                      </button>
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-ghost hidden" id="clear-tray-btn">
+                    Clear
+                  </button>
+                </div>
+              </div>
+
+              <div class="tray-toolbar hidden" id="tray-toolbar">
+                <label class="tray-select-group">
+                  <input type="checkbox" class="tray-checkbox" id="tray-select-all" checked />
+                  <span id="tray-selected-label">0 of 0 selected</span>
+                </label>
+                <span class="mono" id="tray-toolbar-subtotal">$0.00</span>
+              </div>
+
+              <div class="tray-list" id="tray-list" aria-live="polite">
+                <!-- Populated dynamically -->
+              </div>
+
+              <div class="tray-footer">
+                <div class="dest-section">
+                  <div class="dest-header-row">
+                    <span class="dest-label">Receive combined balance as</span>
+                    <div
+                      class="dest-mode-toggle hidden"
+                      id="dest-mode-toggle"
+                      role="group"
+                      aria-label="Destination mode"
+                    >
+                      <button
+                        type="button"
+                        class="dest-mode-btn"
+                        id="dest-mode-new-btn"
+                        aria-pressed="true"
+                      >
+                        New card
+                      </button>
+                      <button
+                        type="button"
+                        class="dest-mode-btn"
+                        id="dest-mode-topup-btn"
+                        aria-pressed="false"
+                      >
+                        Add to existing
+                      </button>
+                    </div>
+                  </div>
+
+                  <div
+                    class="dest-options"
+                    id="dest-new-options"
+                    role="group"
+                    aria-label="Destination gift card brand"
+                  ></div>
+
+                  <div class="hidden" id="dest-topup-panel">
+                    <label class="sr-only" for="topup-card-select">Select existing card</label>
+                    <select class="select-control" id="topup-card-select"></select>
+                    <div class="topup-note mono" id="topup-projected-note"></div>
+                  </div>
+                </div>
+
+                <div class="ledger-summary" aria-label="Transfer breakdown">
+                  <div class="ledger-row">
+                    <span>Cards included</span>
+                    <span class="mono" id="summary-count">0 cards</span>
+                  </div>
+                  <div class="ledger-row">
+                    <span>Combined balance</span>
+                    <span class="mono" id="summary-gross">$0.00</span>
+                  </div>
+                  <div class="ledger-row fee-zero">
+                    <span>Cardit fee</span>
+                    <span class="mono" id="summary-fee">$0.00 (Free)</span>
+                  </div>
+                  <div class="ledger-row total-row">
+                    <span id="summary-net-label">You receive on 1 card</span>
+                    <span class="mono" id="summary-net">$0.00</span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  class="btn btn-primary btn-block"
+                  id="review-consolidate-btn"
+                  disabled
+                >
+                  Add cards to review transfer
+                </button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- SUPPORTED NETWORKS STRIP -->
+        <section class="networks-strip" aria-label="Supported gift card networks and retailers">
+          <div class="container networks-inner">
+            <span class="networks-caption">Compatible with</span>
+            <div class="networks-logos">
+              <span class="net-wordmark is-visa">VISA</span>
+              <span class="net-wordmark">Mastercard</span>
+              <span class="net-wordmark">American Express</span>
+              <span class="net-wordmark">Discover</span>
+              <span class="net-wordmark">Amazon</span>
+              <span class="net-wordmark">Target</span>
+              <span class="net-wordmark">Starbucks</span>
+              <span class="net-wordmark">Apple</span>
+              <span class="net-wordmark">Walmart</span>
+              <span class="net-wordmark">Steam</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="editorial-section" id="how-it-works" aria-labelledby="how-heading">
+          <div class="container">
+            <p class="section-eyebrow">How it works</p>
+            <h2 class="section-heading" id="how-heading">Three steps from clutter to one usable card.</h2>
+            <p class="section-lead">
+              Most gift cards end up forgotten in a drawer once the balance drops below a dollar.
+              Cardit validates every card up front and merges every last cent onto a single balance.
+            </p>
+
+            <div class="steps-grid">
+              <div class="step-col">
+                <span class="step-index">01</span>
+                <h3>Verify each card before transferring</h3>
+                <p>
+                  Enter prepaid Visa, Mastercard, Amex, Discover, or store cards individually or in
+                  bulk. Checksums, expiration dates, PIN formats, and duplicates are checked before
+                  anything moves.
+                </p>
+              </div>
+              <div class="step-col">
+                <span class="step-index">02</span>
+                <h3>Review your exact penny-for-penny total</h3>
+                <p>
+                  Every card is itemized line by line so you can verify each balance before
+                  confirming—whether you're combining ten $0.01 cards into $0.10 or ten $0.10 cards
+                  into $1.00.
+                </p>
+              </div>
+              <div class="step-col">
+                <span class="step-index">03</span>
+                <h3>Spend one digital card and keep the receipt</h3>
+                <p>
+                  Receive your single virtual card in My Wallet with credentials, a scannable
+                  barcode, a downloadable itemized receipt, and one-click top-ups whenever you find
+                  more stray cards.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECURITY & FAQ -->
+        <section class="editorial-section is-tinted" id="security-faq" aria-labelledby="faq-heading">
+          <div class="container faq-layout">
+            <div>
+              <p class="section-eyebrow">Security &amp; transparency</p>
+              <h2 class="section-heading" id="faq-heading">Built to earn trust, down to the last cent.</h2>
+              <p class="section-lead">
+                Financial tools should be clear about what happens to your balances, what fees
+                apply, and how card details are handled.
+              </p>
+
+              <div class="security-callout">
+                <strong>About Test Mode:</strong> This version of Cardit runs locally in your
+                browser with simulated settlement so you can evaluate the entire workflow safely.
+                Never enter real active gift card numbers here. Live processing requires a PCI-DSS
+                vault, gift card acquirer rails, and a regulated card issuer API.
+              </div>
+            </div>
+
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary class="faq-summary">
+                  <span>Can I really combine 10 cards with $0.01 or $0.10 left?</span>
+                  <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <p class="faq-answer">
+                  Yes. Cardit accepts balances down to $0.01 per card and computes all totals in
+                  exact whole cents. Ten $0.01 cards combine to $0.10 exact, and ten $0.10 cards
+                  combine to $1.00 exact, with every single source card documented on your receipt.
+                </p>
+              </details>
+
+              <details class="faq-item">
+                <summary class="faq-summary">
+                  <span>Does Cardit charge any consolidation fees?</span>
+                  <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <p class="faq-answer">
+                  No. Consolidating into a Cardit Virtual Prepaid Visa or any supported partner
+                  eGift card carries a $0.00 fee so 100% of your remaining balance carries over.
+                </p>
+              </details>
+
+              <details class="faq-item">
+                <summary class="faq-summary">
+                  <span>What if I accidentally enter the same card twice or make a typo?</span>
+                  <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <p class="faq-answer">
+                  Cardit runs Luhn checksum validation, network prefix detection, expiration checks,
+                  and duplicate blocking on every card. Already-consolidated cards are locked so
+                  they cannot be double-counted, and you see a complete itemized review before
+                  confirming any transfer.
+                </p>
+              </details>
+
+              <details class="faq-item">
+                <summary class="faq-summary">
+                  <span>Can I add more leftover cards to my consolidated card later?</span>
+                  <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <p class="faq-answer">
+                  Yes. From My Wallet, click <strong>Add more cards</strong> on any consolidated
+                  card—or choose <strong>Add to existing</strong> in Transfer Summary—to fold newly
+                  discovered leftover cards straight into your existing balance.
+                </p>
+              </details>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===================== MY WALLET VIEW ===================== -->
+      <div id="view-wallet" class="wallet-band hidden" role="tabpanel" aria-labelledby="tab-wallet">
+        <div class="container">
+          <div class="wallet-top-row">
+            <div>
+              <p class="section-eyebrow">Digital card vault</p>
+              <h2 class="section-heading" style="margin-bottom: 4px;">My Wallet</h2>
+              <p class="section-lead">
+                Your consolidated digital cards, barcodes, and verified source receipts.
+              </p>
+            </div>
+            <button type="button" class="btn btn-primary" id="wallet-add-more-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              <span>Combine more cards</span>
+            </button>
+          </div>
+
+          <div id="wallet-confirmation-banner" class="wallet-banner hidden" role="status">
+            <span class="wallet-banner-lead">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+              <span id="wallet-banner-text"></span>
+            </span>
+            <button type="button" class="btn btn-ghost" id="dismiss-banner-btn">Dismiss</button>
+          </div>
+
+          <div class="wallet-stats" id="wallet-stats">
+            <div class="stat-tile">
+              <span class="stat-label">Available balance</span>
+              <span class="stat-value" id="stat-total-balance">$0.00</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">Cards consolidated</span>
+              <span class="stat-value" id="stat-total-sources">0</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">Active digital cards</span>
+              <span class="stat-value" id="stat-total-cards">0</span>
+            </div>
+          </div>
+
+          <div id="wallet-cards-container" class="wallet-list">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-left">
+          <strong>Cardit</strong>
+          <span>&middot;</span>
+          <span>Local preview environment — simulated gift card settlement. Do not enter real active card numbers.</span>
+        </div>
+        <div class="footer-right">
+          <button type="button" class="text-action-link" id="footer-sandbox-btn">
+            Security &amp; Test Mode
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ===================== REVIEW & CONFIRM MODAL ===================== -->
+    <div
+      class="modal-backdrop hidden"
+      id="confirm-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirm-modal-title"
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 class="modal-title" id="confirm-modal-title">Review transfer details</h2>
+          <button
+            type="button"
+            class="icon-btn"
+            id="close-confirm-modal-btn"
+            aria-label="Close review modal"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="notice-box" id="confirm-notice-text">
+            Confirm every card below. Once finalized, each source card is marked swept to $0.00 and
+            its full balance is issued onto your single digital card.
+          </div>
+
+          <div class="field-group" id="confirm-label-group">
+            <label class="field-label" for="confirm-card-label">Card label in My Wallet</label>
+            <input
+              type="text"
+              id="confirm-card-label"
+              class="input-control"
+              maxlength="42"
+              placeholder="e.g., Cardit Virtual #1"
+            />
+          </div>
+
+          <div class="review-card-list" id="confirm-card-list"></div>
+
+          <div class="ledger-summary" style="margin-bottom: 0;">
+            <div class="ledger-row">
+              <span>Destination</span>
+              <strong id="confirm-destination-name">Cardit Virtual Prepaid (Visa)</strong>
+            </div>
+            <div class="ledger-row">
+              <span>Cards included</span>
+              <span class="mono" id="confirm-card-count">0 cards</span>
+            </div>
+            <div class="ledger-row fee-zero">
+              <span>Cardit fee</span>
+              <span class="mono" id="confirm-fee">$0.00 (Free)</span>
+            </div>
+            <div class="ledger-row total-row">
+              <span id="confirm-total-label">Final card balance</span>
+              <span class="mono" id="confirm-total-amount">$0.00</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-confirm-btn">Cancel</button>
+          <button type="button" class="btn btn-primary" id="execute-consolidate-btn">
+            Confirm transfer
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== SECURITY & TEST MODE MODAL ===================== -->
+    <div
+      class="modal-backdrop hidden"
+      id="sandbox-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sandbox-modal-title"
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 class="modal-title" id="sandbox-modal-title">Security &amp; Test Mode</h2>
+          <button
+            type="button"
+            class="icon-btn"
+            id="close-sandbox-modal-btn"
+            aria-label="Close modal"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="notice-box">
+            <strong>Preview Environment:</strong> Cardit currently runs 100% locally in your
+            browser using simulated card settlement. Never enter real active gift card numbers or
+            PINs.
+          </div>
+          <ul class="info-list">
+            <li>
+              <strong>Zero-Rounding Accounting:</strong> Every balance, subtotal, top-up, and
+              receipt uses exact whole-cent accounting so combining tiny amounts like 10 &times;
+              $0.01 ($0.10) or 10 &times; $0.10 ($1.00) is always accurate to the penny.
+            </li>
+            <li>
+              <strong>Real Card-Network Checks:</strong> Prepaid cards enforce real Luhn checksums,
+              BIN network detection, expiration checks, CVV lengths, and duplicate-spend locks.
+            </li>
+            <li>
+              <strong>Live Production Architecture:</strong> Processing real money in production
+              requires PCI-DSS tokenization, an authorized gift card acquirer/aggregator (such as
+              Blackhawk Network, InComm, or Tango), and a regulated virtual card issuer (such as
+              Lithic or Marqeta).
+            </li>
+          </ul>
+        </div>
+        <div class="modal-footer" style="justify-content: space-between;">
+          <button type="button" class="btn btn-danger-ghost" id="reset-sandbox-btn">
+            Reset local data
+          </button>
+          <button type="button" class="btn btn-primary" id="ok-sandbox-btn">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

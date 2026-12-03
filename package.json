@@ -1,0 +1,14 @@
+{
+  "name": "cardit",
+  "version": "1.0.0",
+  "description": "Consolidate leftover gift card balances into a single usable card with exact cent-level math.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
